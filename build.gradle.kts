@@ -44,19 +44,6 @@ buildscript {
                 io.spine.dependency.lib.Jackson.DataType.forceArtifacts(project, cfg, rs)
                 io.spine.dependency.lib.Jackson.Junior.forceArtifacts(project, cfg, rs)
 
-                // `protobuf-setup-plugins` `.422` and `.425` bundle the Protobuf 4.36.0
-                // runtime, on which the 4.36.2 gencode of the refreshed artifacts refuses
-                // to load. Use `.426`, built against 4.36.2, for those requests only.
-                // Drop this rule once `config` pins ToolBase `.426` or later.
-                eachDependency {
-                    if (requested.group == "io.spine.tools" &&
-                        requested.name == "protobuf-setup-plugins" &&
-                        requested.version in setOf("2.0.0-SNAPSHOT.422", "2.0.0-SNAPSHOT.425")
-                    ) {
-                        useVersion("2.0.0-SNAPSHOT.426")
-                        because("`.422` and `.425` bundle the Protobuf 4.36.0 runtime")
-                    }
-                }
                 val logging = io.spine.dependency.local.Logging
                 force(
                     io.spine.dependency.lib.Jackson.annotations,
