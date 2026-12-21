@@ -225,7 +225,7 @@ internal class GroupedTableAllocationSpec {
     }
 
     @Test
-    fun `look up a custom column mapping by the entity state type, but not for framework records`() {
+    fun `look up a custom column mapping by the state type, except for framework records`() {
         factory.close()
         val custom = TestColumnMapping()
         factory = JdbcStorageFactory.newBuilder()
