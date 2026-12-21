@@ -151,6 +151,10 @@ public final class TableSpecs {
      * <p>If no custom column mapping was set previously,
      * the default mapping passed to this method is used.
      *
+     * <p>The {@linkplain FrameworkRecords records of the framework} always use the mapping
+     * of this library. Neither a custom mapping nor the default mapping passed to this
+     * method applies to them.
+     *
      * @param spec
      *         the original record specification
      * @param group
@@ -177,11 +181,17 @@ public final class TableSpecs {
 
     private <I, R extends Message> JdbcTableSpec<I, R>
     newTableSpec(RecordSpec<I, R> spec, String tableName, JdbcColumnMapping defaultMapping) {
+        return new JdbcTableSpec<>(tableName, spec, mappingFor(spec, defaultMapping));
+    }
+
+    private JdbcColumnMapping mappingFor(RecordSpec<?, ?> spec, JdbcColumnMapping defaultMapping) {
+        if (FrameworkRecords.include(spec)) {
+            return FrameworkRecords.columnMapping();
+        }
         var customMapping = findMapping(spec.sourceType());
-        var mapping = customMapping == null
-                      ? defaultMapping
-                      : customMapping;
-        return new JdbcTableSpec<>(tableName, spec, mapping);
+        return customMapping == null
+               ? defaultMapping
+               : customMapping;
     }
 
     /**

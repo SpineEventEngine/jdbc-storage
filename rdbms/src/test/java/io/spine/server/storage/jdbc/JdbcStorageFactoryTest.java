@@ -15,15 +15,14 @@
 package io.spine.server.storage.jdbc;
 
 import io.spine.server.ContextSpec;
-import io.spine.server.delivery.InboxMessage;
-import io.spine.server.delivery.InboxMessageId;
-import io.spine.server.storage.jdbc.given.JdbcStorageFactoryTestEnv.InboxMessageColumnMapping;
 import io.spine.server.storage.jdbc.given.JdbcStorageFactoryTestEnv.StgProjectAggregate;
+import io.spine.server.storage.jdbc.given.JdbcStorageFactoryTestEnv.StgProjectColumnMapping;
 import io.spine.server.storage.jdbc.given.JdbcStorageFactoryTestEnv.TestColumnMapping;
 import io.spine.server.storage.jdbc.record.JdbcRecordStorage;
 import io.spine.server.storage.jdbc.record.TableNames;
 import io.spine.server.storage.jdbc.type.JdbcColumnMapping;
 import io.spine.test.storage.StgProject;
+import io.spine.test.storage.StgProjectId;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
@@ -35,8 +34,6 @@ import static io.spine.server.storage.jdbc.GivenDataSource.whichHoldsMetadata;
 import static io.spine.server.storage.jdbc.GivenDataSource.whichIsStoredInMemory;
 import static io.spine.server.storage.jdbc.PredefinedMapping.H2_2_5;
 import static io.spine.server.storage.jdbc.PredefinedMapping.MYSQL_9_7;
-import static io.spine.server.storage.jdbc.given.JdbcStorageFactoryTestEnv.deliveryContextSpec;
-import static io.spine.server.storage.jdbc.given.JdbcStorageFactoryTestEnv.inboxMessageSpec;
 import static io.spine.server.storage.jdbc.given.JdbcStorageFactoryTestEnv.multitenantSpec;
 import static io.spine.server.storage.jdbc.given.JdbcStorageFactoryTestEnv.newFactory;
 import static io.spine.server.storage.jdbc.given.JdbcStorageFactoryTestEnv.newInboxStorage;
@@ -134,25 +131,25 @@ class JdbcStorageFactoryTest {
         @DisplayName("column mapping for a specific table per its record type")
         void columnMapping() {
             var factoryWideMapping = new TestColumnMapping();
-            var inboxRecordMapping = new InboxMessageColumnMapping();
+            var projectMapping = new StgProjectColumnMapping();
             var factory = JdbcStorageFactory
                     .newBuilder()
                     .setDataSource(whichIsStoredInMemory(newUuid()))
                     .setColumnMapping(factoryWideMapping)
-                    .setCustomMapping(InboxMessage.class, inboxRecordMapping)
+                    .setCustomMapping(StgProject.class, projectMapping)
                     .build();
 
             var actualFactoryWideMapping = factory.columnMapping();
             assertThat(actualFactoryWideMapping)
                     .isEqualTo(factoryWideMapping);
 
-            var storage = (JdbcRecordStorage<InboxMessageId, InboxMessage>)
-                    factory.createRecordStorage(deliveryContextSpec(), inboxMessageSpec());
-            var actualInboxMapping = storage.table()
-                                            .spec()
-                                            .columnMapping();
-            assertThat(actualInboxMapping)
-                    .isEqualTo(inboxRecordMapping);
+            var storage = (JdbcRecordStorage<StgProjectId, StgProject>)
+                    factory.createRecordStorage(singleTenantSpec(), messageSpec());
+            var actualProjectMapping = storage.table()
+                                              .spec()
+                                              .columnMapping();
+            assertThat(actualProjectMapping)
+                    .isEqualTo(projectMapping);
         }
     }
 

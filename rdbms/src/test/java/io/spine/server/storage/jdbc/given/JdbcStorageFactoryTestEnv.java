@@ -14,14 +14,12 @@
 
 package io.spine.server.storage.jdbc.given;
 
-import com.google.common.collect.ImmutableMap;
 import io.spine.base.Identifier;
 import io.spine.server.ContextSpec;
 import io.spine.server.delivery.Delivery;
 import io.spine.server.delivery.InboxColumn;
 import io.spine.server.delivery.InboxMessage;
 import io.spine.server.delivery.InboxMessageId;
-import io.spine.server.delivery.InboxSignalId;
 import io.spine.server.aggregate.Aggregate;
 import io.spine.server.storage.ColumnTypeMapping;
 import io.spine.server.storage.RecordSpec;
@@ -31,13 +29,11 @@ import io.spine.server.storage.jdbc.JdbcStorageFactory;
 import io.spine.server.storage.jdbc.Type;
 import io.spine.server.storage.jdbc.record.JdbcRecordStorage;
 import io.spine.server.storage.jdbc.type.JdbcColumnMapping;
-import io.spine.server.storage.jdbc.type.JdbcColumnTypeMapping;
 import io.spine.test.storage.StgProject;
 import io.spine.test.storage.StgProjectId;
 
 import static io.spine.server.storage.jdbc.GivenDataSource.prefix;
 import static io.spine.server.storage.jdbc.PredefinedMapping.H2_2_5;
-import static io.spine.server.storage.jdbc.Type.LONG;
 
 public final class JdbcStorageFactoryTestEnv {
 
@@ -118,20 +114,9 @@ public final class JdbcStorageFactoryTestEnv {
     }
 
     /**
-     * A test-only custom type mapping for the record table storing {@code InboxMessage}s.
+     * A test-only custom column mapping for the record table storing {@code StgProject}s.
      */
-    public static class InboxMessageColumnMapping extends JdbcColumnMapping {
-
-        @Override
-        protected ImmutableMap<Class<?>, JdbcColumnTypeMapping<?, ?>> customRules() {
-            var signalMapping =
-                    new JdbcColumnTypeMapping<InboxSignalId, Long>(
-                            (signalId) -> (long) signalId.hashCode(),
-                            LONG);
-            return ImmutableMap.of(
-                    InboxSignalId.class, signalMapping
-            );
-        }
+    public static class StgProjectColumnMapping extends JdbcColumnMapping {
     }
 
     /**

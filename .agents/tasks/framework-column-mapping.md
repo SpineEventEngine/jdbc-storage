@@ -1,0 +1,39 @@
+---
+slug: framework-column-mapping
+branch: framework-column-mapping
+owner: claude
+status: in-progress
+started: 2026-12-21
+---
+
+## Goal
+
+Keep the columns of the framework's own records in the format of `JdbcColumnMapping`,
+whatever column mapping the application sets.
+
+## Context
+
+- The framework reads its records by their columns. For example, it reads the event store
+  page by page by the time of creation, stored as `int64` nanoseconds. A custom mapping
+  that changed this format would break such reads.
+- Before this change, `setColumnMapping()` applied to every table, and `setCustomMapping()`
+  accepted the types of the framework records, such as `InboxMessage`. A custom mapping set
+  for an entity state type also reached the state history of that entity.
+- Decided by the owner (2026-12-21), alongside the same change in `gcloud-jvm`:
+  - The columns of the framework records always use the mapping of this library. An application
+    cannot override them. Its own mapping applies only to its own records. The docs say so.
+  - No Spine 2.0 data exists, so no migration is needed.
+- The framework records: `Event` (the event log and the entities' event journals),
+  `InboxMessage`, `CatchUp`, `ShardSessionRecord`, and the entities' state history
+  (`EntityStateKey` identifiers). The state history has the entity state class as its source
+  type, like the entity storage itself, so it is told apart by its identifier type.
+
+## Plan
+
+- [x] `config/FrameworkRecords`: which specs are framework ones, and their column mapping.
+- [x] `TableSpecs` resolves the framework records to it; `setCustomMapping()` rejects
+      the framework record types.
+- [x] Tests: `FrameworkRecordsSpec`; rework the tests that customized `InboxMessage` and
+      the state history.
+- [x] Docs: Javadoc of `JdbcStorageFactory`, `docs/tables.md`.
+- [ ] Bump the version; `./gradlew build dokkaGenerate`; pre-PR; draft PR.

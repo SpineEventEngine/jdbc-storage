@@ -262,3 +262,20 @@ var factory = JdbcStorageFactory
         // ...
         .build();
 ```
+
+### The records of the framework
+
+A custom column mapping applies only to the records of the application, whether it is set per
+type via `setCustomMapping(...)` or for the whole factory via `setColumnMapping(...)`.
+The records that the framework stores for its own needs always use `JdbcColumnMapping`:
+
+* the events: the event log of each Bounded Context and the event journals of entities;
+* the state history of entities, even when their state type has a custom mapping;
+* the inbox messages;
+* the states of the catch-up processes;
+* the sessions of the delivery shards.
+
+The framework relies on the format of their columns. For example, it reads the events page by
+page by the time of their creation, stored as the number of nanoseconds since the Unix epoch.
+An application cannot change it: calling `setCustomMapping(...)` for `Event`, `InboxMessage`,
+`CatchUp`, or `ShardSessionRecord` throws an `IllegalArgumentException`.
