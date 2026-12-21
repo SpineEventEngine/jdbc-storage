@@ -37,12 +37,12 @@ import io.spine.core.BoundedContextName;
 import io.spine.server.ContextSpec;
 import io.spine.server.entity.Entity;
 import io.spine.server.entity.storage.SpecScanner;
+import io.spine.server.storage.FrameworkRecords;
 import io.spine.server.storage.RecordSpec;
 import io.spine.server.storage.RecordStorage;
 import io.spine.server.storage.StorageFactory;
 import io.spine.server.storage.StorageGroup;
 import io.spine.server.storage.jdbc.config.CreateOperationFactory;
-import io.spine.server.storage.jdbc.config.FrameworkRecords;
 import io.spine.server.storage.jdbc.config.TableSpecs;
 import io.spine.server.storage.jdbc.delivery.JdbcSessionStorage;
 import io.spine.server.storage.jdbc.operation.OperationFactory;
@@ -74,7 +74,8 @@ public class JdbcStorageFactory implements StorageFactory {
      * unless overridden per table via
      * {@linkplain Builder#setCustomMapping(Class, JdbcColumnMapping) a custom mapping}.
      *
-     * <p>Applies to the records of the application, but not to {@link FrameworkRecords}.
+     * <p>Applies to the records of the application, but not to
+     * {@linkplain FrameworkRecords the records of the framework}.
      */
     private final JdbcColumnMapping columnMapping;
 

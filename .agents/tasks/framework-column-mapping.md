@@ -39,3 +39,8 @@ whatever column mapping the application sets.
       the state history.
 - [x] Docs: Javadoc of `JdbcStorageFactory`, `docs/tables.md`.
 - [x] Bump the version; `./gradlew build dokkaGenerate`; pre-PR; draft PR.
+- [x] Upgrade to core-jvm `2.0.0-SNAPSHOT.1082` (from `.801`), with the Base, Validation,
+      compiler, Logging, TestLib, Time and ToolBase versions that core was built with.
+- [x] Use core-jvm's `io.spine.server.storage.FrameworkRecords` (core-jvm#1830) instead of
+      the local copy; keep only the choice of `JdbcColumnMapping` here. CI passes only after
+      core-jvm#1830 is published.
