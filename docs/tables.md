@@ -273,13 +273,12 @@ The records that the framework stores for its own needs always use `JdbcColumnMa
 * the state history of entities, even when their state type has a custom mapping;
 * the inbox messages;
 * the states of the catch-up processes;
-* the sessions of the delivery shards;
-* the tenants of a multitenant application.
+* the sessions of the delivery shards.
 
 The framework relies on the format of the columns of these records. For example, it reads
 the events page by page by the time of their creation, stored as the number of nanoseconds since
 the Unix epoch. An application cannot change it: calling `setCustomMapping(...)` for `Event`,
-`InboxMessage`, `CatchUp`, `ShardSessionRecord`, or `Tenant` throws an `IllegalArgumentException`.
+`InboxMessage`, `CatchUp`, or `ShardSessionRecord` throws an `IllegalArgumentException`.
 
 A custom mapping set for an entity state type still applies to the table of the latest states
 of these entities. Only their state history and event journal keep the default mapping.

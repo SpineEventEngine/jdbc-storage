@@ -112,11 +112,6 @@ internal class FrameworkRecordsSpec :
         }
 
         @Test
-        fun `the tenants`() {
-            FrameworkRecords.includes(tenantSpec()) shouldBe true
-        }
-
-        @Test
         fun `the state history of entities, by the type of its identifiers`() {
             FrameworkRecords.includes(stateHistorySpec()) shouldBe true
         }
@@ -124,6 +119,11 @@ internal class FrameworkRecordsSpec :
         @Test
         fun `not the records of the application`() {
             FrameworkRecords.includes(GivenStorageProject.messageSpec()) shouldBe false
+        }
+
+        @Test
+        fun `not the tenants, which the framework does not query by their columns`() {
+            FrameworkRecords.includes(tenantSpec()) shouldBe false
         }
     }
 
@@ -153,11 +153,6 @@ internal class FrameworkRecordsSpec :
         }
 
         @Test
-        fun `the tenants`() {
-            factory.tableSpecFor(tenantSpec()).shouldUseDefaultMapping()
-        }
-
-        @Test
         fun `the sessions of the delivery shards`() {
             factory.createSessionStorage(context())
                 .table()
@@ -178,8 +173,7 @@ internal class FrameworkRecordsSpec :
             Event::class,
             InboxMessage::class,
             CatchUp::class,
-            ShardSessionRecord::class,
-            Tenant::class
+            ShardSessionRecord::class
         ]
     )
     fun `not allow to customize the column mapping of framework records`(type: Class<*>) {

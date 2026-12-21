@@ -23,8 +23,10 @@ whatever column mapping the application sets.
   - The columns of the framework records always use the mapping of this library. An application
     cannot override them. Its own mapping applies only to its own records. The docs say so.
   - No Spine 2.0 data exists, so no migration is needed.
+  - `Tenant` is not one of them: the framework does not query the tenants by their columns,
+    so their format needs no lock.
 - The framework records: `Event` (the event log and the entities' event journals),
-  `InboxMessage`, `CatchUp`, `ShardSessionRecord`, `Tenant`, and the entities' state history
+  `InboxMessage`, `CatchUp`, `ShardSessionRecord`, and the entities' state history
   (`EntityStateKey` identifiers). The state history has the entity state class as its source
   type, like the entity storage itself, so it is told apart by its identifier type.
 

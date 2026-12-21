@@ -305,8 +305,8 @@ public class JdbcStorageFactory implements StorageFactory {
          * <p>The mapping applies only to the records of the application. The records that
          * the framework stores for its own needs always use {@code JdbcColumnMapping}:
          * the events, the inbox messages, the catch-up processes, the sessions of the delivery
-         * shards, the tenants, and the state history of entities. An application cannot change
-         * how their columns are stored.
+         * shards, and the state history of entities. An application cannot change how their
+         * columns are stored.
          *
          * @param columnMapping
          *         the column mapping to use in the generated storages
