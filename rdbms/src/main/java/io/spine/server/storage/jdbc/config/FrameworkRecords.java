@@ -24,6 +24,7 @@ import io.spine.server.delivery.ShardSessionRecord;
 import io.spine.server.entity.EntityStateKey;
 import io.spine.server.storage.RecordSpec;
 import io.spine.server.storage.jdbc.type.JdbcColumnMapping;
+import io.spine.server.tenant.Tenant;
 
 import static com.google.common.base.Preconditions.checkNotNull;
 
@@ -44,6 +45,7 @@ import static com.google.common.base.Preconditions.checkNotNull;
  *     <li>the {@link InboxMessage}s;
  *     <li>the states of the {@link CatchUp} processes;
  *     <li>the {@link ShardSessionRecord}s of the delivery;
+ *     <li>the {@link Tenant}s of a multitenant application;
  *     <li>the state history of entities, which has {@link EntityStateKey}s as identifiers.
  * </ul>
  *
@@ -54,7 +56,7 @@ import static com.google.common.base.Preconditions.checkNotNull;
 public final class FrameworkRecords {
 
     private static final ImmutableSet<Class<? extends Message>> sourceTypes = ImmutableSet.of(
-            Event.class, InboxMessage.class, CatchUp.class, ShardSessionRecord.class
+            Event.class, InboxMessage.class, CatchUp.class, ShardSessionRecord.class, Tenant.class
     );
 
     /** Prevents instantiation of this utility class. */
@@ -65,7 +67,7 @@ public final class FrameworkRecords {
      * Tells whether the records of the given specification are stored by the framework
      * for its own needs.
      */
-    public static boolean include(RecordSpec<?, ?> spec) {
+    public static boolean includes(RecordSpec<?, ?> spec) {
         checkNotNull(spec);
         return isFrameworkType(spec.sourceType())
                 || spec.idType().equals(EntityStateKey.class);

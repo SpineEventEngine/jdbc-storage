@@ -45,12 +45,12 @@ import io.spine.server.storage.jdbc.JdbcStorageFactory
 import io.spine.server.storage.jdbc.PredefinedMapping.H2_2_5
 import io.spine.server.storage.jdbc.given.JdbcStorageFactoryTestEnv.StgProjectAggregate
 import io.spine.server.storage.jdbc.given.JdbcStorageFactoryTestEnv.TestColumnMapping
-import io.spine.server.storage.jdbc.type.JdbcColumnMapping
 import io.spine.server.storage.jdbc.record.given.HistoryStorageTestEnv
 import io.spine.server.storage.jdbc.record.given.HistoryStorageTestEnv.StgTaskEntity
 import io.spine.server.storage.jdbc.record.given.HistoryStorageTestEnv.h2Factory
 import io.spine.server.storage.jdbc.record.given.HistoryStorageTestEnv.journalSpec
 import io.spine.server.storage.jdbc.record.given.HistoryStorageTestEnv.stateHistorySpec
+import io.spine.server.storage.jdbc.type.JdbcColumnMapping
 import io.spine.test.storage.StgProject
 import io.spine.test.storage.StgProjectId
 import io.spine.test.storage.event.StgProjectCreated

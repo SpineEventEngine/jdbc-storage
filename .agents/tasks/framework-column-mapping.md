@@ -24,7 +24,7 @@ whatever column mapping the application sets.
     cannot override them. Its own mapping applies only to its own records. The docs say so.
   - No Spine 2.0 data exists, so no migration is needed.
 - The framework records: `Event` (the event log and the entities' event journals),
-  `InboxMessage`, `CatchUp`, `ShardSessionRecord`, and the entities' state history
+  `InboxMessage`, `CatchUp`, `ShardSessionRecord`, `Tenant`, and the entities' state history
   (`EntityStateKey` identifiers). The state history has the entity state class as its source
   type, like the entity storage itself, so it is told apart by its identifier type.
 
@@ -36,4 +36,4 @@ whatever column mapping the application sets.
 - [x] Tests: `FrameworkRecordsSpec`; rework the tests that customized `InboxMessage` and
       the state history.
 - [x] Docs: Javadoc of `JdbcStorageFactory`, `docs/tables.md`.
-- [ ] Bump the version; `./gradlew build dokkaGenerate`; pre-PR; draft PR.
+- [x] Bump the version; `./gradlew build dokkaGenerate`; pre-PR; draft PR.

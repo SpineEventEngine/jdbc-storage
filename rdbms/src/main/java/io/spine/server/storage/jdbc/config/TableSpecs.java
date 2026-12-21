@@ -185,7 +185,7 @@ public final class TableSpecs {
     }
 
     private JdbcColumnMapping mappingFor(RecordSpec<?, ?> spec, JdbcColumnMapping defaultMapping) {
-        if (FrameworkRecords.include(spec)) {
+        if (FrameworkRecords.includes(spec)) {
             return FrameworkRecords.columnMapping();
         }
         var customMapping = findMapping(spec.sourceType());

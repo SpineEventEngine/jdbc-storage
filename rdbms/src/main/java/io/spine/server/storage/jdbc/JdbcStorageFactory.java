@@ -202,8 +202,8 @@ public class JdbcStorageFactory implements StorageFactory {
     /**
      * Returns the column mapping set for this factory.
      *
-     * <p>It applies to the records of the application, but not to the
-     * {@linkplain FrameworkRecords records of the framework}.
+     * <p>It applies to the records of the application, but not to the records that
+     * the framework stores for its own needs, which always use {@code JdbcColumnMapping}.
      */
     public final JdbcColumnMapping columnMapping() {
         return columnMapping;
@@ -223,8 +223,8 @@ public class JdbcStorageFactory implements StorageFactory {
      *
      * <p>Takes into account the {@linkplain Builder#setCustomMapping(Class, JdbcColumnMapping)
      * custom mapping} and the {@linkplain Builder#setTableName(Class, String) custom table name}
-     * set for the records of target type. The {@linkplain FrameworkRecords records of
-     * the framework} always use the mapping of this library.
+     * set for the records of target type. The records that the framework stores for its own
+     * needs always use {@code JdbcColumnMapping}.
      *
      * @param spec
      *         record specification
@@ -243,9 +243,8 @@ public class JdbcStorageFactory implements StorageFactory {
      * and the storage group.
      *
      * <p>Takes into account the {@linkplain Builder#setCustomMapping(Class, JdbcColumnMapping)
-     * custom mapping} set for the records of the target type. The
-     * {@linkplain FrameworkRecords records of the framework} always use the mapping
-     * of this library.
+     * custom mapping} set for the records of the target type. The records that
+     * the framework stores for its own needs always use {@code JdbcColumnMapping}.
      *
      * <p>For the storages belonging to no group, the
      * {@linkplain Builder#setTableName(Class, String) custom table name} is applied as well.
@@ -304,9 +303,10 @@ public class JdbcStorageFactory implements StorageFactory {
          * <p>The default value is a {@link JdbcColumnMapping}.
          *
          * <p>The mapping applies only to the records of the application. The records that
-         * the framework stores for its own needs, such as events and inbox messages, always use
-         * {@code JdbcColumnMapping}. An application cannot change how their columns are stored.
-         * See {@link FrameworkRecords} for the details.
+         * the framework stores for its own needs always use {@code JdbcColumnMapping}:
+         * the events, the inbox messages, the catch-up processes, the sessions of the delivery
+         * shards, the tenants, and the state history of entities. An application cannot change
+         * how their columns are stored.
          *
          * @param columnMapping
          *         the column mapping to use in the generated storages
@@ -507,8 +507,8 @@ public class JdbcStorageFactory implements StorageFactory {
          * <p>In case no custom mapping is defined for some table,
          * {@linkplain #setColumnMapping(JdbcColumnMapping) a factory-wide value} is used.
          *
-         * <p>The mapping does not apply to the {@linkplain FrameworkRecords records of
-         * the framework}, even to those which serve the given entity, such as its state history.
+         * <p>The mapping does not apply to the records that the framework stores for its own
+         * needs, even to those that serve the given entity, such as its state history.
          * Setting a mapping for a type of the framework records, such as {@code Event} or
          * {@code InboxMessage}, is not allowed.
          *
@@ -526,8 +526,8 @@ public class JdbcStorageFactory implements StorageFactory {
         public <R extends Message>
         Builder setCustomMapping(Class<R> recordType, JdbcColumnMapping mapping) {
             checkArgument(!FrameworkRecords.isFrameworkType(recordType),
-                          "The column mapping of `%s` cannot be customized: " +
-                                  "the framework stores these records for its own needs.",
+                          "The column mapping of `%s` cannot be customized:" +
+                                  " the framework stores these records for its own needs.",
                           recordType.getName());
             tableSpecs.setMapping(recordType, mapping);
             return this;
