@@ -25,6 +25,7 @@ import io.spine.core.BoundedContextName;
 import io.spine.server.ContextSpec;
 import io.spine.server.entity.Entity;
 import io.spine.server.entity.storage.SpecScanner;
+import io.spine.server.storage.FrameworkRecords;
 import io.spine.server.storage.RecordSpec;
 import io.spine.server.storage.RecordStorage;
 import io.spine.server.storage.StorageFactory;
@@ -40,6 +41,7 @@ import org.jspecify.annotations.Nullable;
 
 import javax.sql.DataSource;
 
+import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -59,6 +61,9 @@ public class JdbcStorageFactory implements StorageFactory {
      * The factory-wide mapping of record columns to the columns of the DB tables,
      * unless overridden per table via
      * {@linkplain Builder#setCustomMapping(Class, JdbcColumnMapping) a custom mapping}.
+     *
+     * <p>Applies to the records of the application, but not to
+     * {@linkplain FrameworkRecords the records of the framework}.
      */
     private final JdbcColumnMapping columnMapping;
 
@@ -185,6 +190,9 @@ public class JdbcStorageFactory implements StorageFactory {
 
     /**
      * Returns the column mapping set for this factory.
+     *
+     * <p>It applies to the records of the application, but not to the records that
+     * the framework stores for its own needs, which always use {@code JdbcColumnMapping}.
      */
     public final JdbcColumnMapping columnMapping() {
         return columnMapping;
@@ -204,7 +212,8 @@ public class JdbcStorageFactory implements StorageFactory {
      *
      * <p>Takes into account the {@linkplain Builder#setCustomMapping(Class, JdbcColumnMapping)
      * custom mapping} and the {@linkplain Builder#setTableName(Class, String) custom table name}
-     * set for the records of target type.
+     * set for the records of target type. The records that the framework stores for its own
+     * needs always use {@code JdbcColumnMapping}.
      *
      * @param spec
      *         record specification
@@ -223,7 +232,8 @@ public class JdbcStorageFactory implements StorageFactory {
      * and the storage group.
      *
      * <p>Takes into account the {@linkplain Builder#setCustomMapping(Class, JdbcColumnMapping)
-     * custom mapping} set for the records of the target type.
+     * custom mapping} set for the records of the target type. The records that
+     * the framework stores for its own needs always use {@code JdbcColumnMapping}.
      *
      * <p>For the storages belonging to no group, the
      * {@linkplain Builder#setTableName(Class, String) custom table name} is applied as well.
@@ -280,6 +290,12 @@ public class JdbcStorageFactory implements StorageFactory {
          * in the generated storages.
          *
          * <p>The default value is a {@link JdbcColumnMapping}.
+         *
+         * <p>The mapping applies only to the records of the application. The records that
+         * the framework stores for its own needs always use {@code JdbcColumnMapping}:
+         * the events, the inbox messages, the catch-up processes, the sessions of the delivery
+         * shards, and the state history of entities. An application cannot change how their
+         * columns are stored.
          *
          * @param columnMapping
          *         the column mapping to use in the generated storages
@@ -473,17 +489,17 @@ public class JdbcStorageFactory implements StorageFactory {
          * Sets the custom column mapping for the table storing the records of the specified type.
          *
          * <p>For an Entity, pass the type of its state; for a standalone stored record,
-         * such as {@code InboxMessage}, the type of the record itself.
+         * the type of the record itself.
          *
          * <p>The mapping previously set, if any, is replaced with this call.
          *
          * <p>In case no custom mapping is defined for some table,
          * {@linkplain #setColumnMapping(JdbcColumnMapping) a factory-wide value} is used.
          *
-         * <p>Unlike a {@linkplain #setTableName(Class, String) custom table name},
-         * a custom mapping set for an entity state type also applies to the tables of
-         * the {@linkplain io.spine.server.storage.StorageGroup grouped} storages serving
-         * that entity, such as its state history.
+         * <p>The mapping does not apply to the records that the framework stores for its own
+         * needs, even to those that serve the given entity, such as its state history.
+         * Setting a mapping for a type of the framework records, such as {@code Event} or
+         * {@code InboxMessage}, is not allowed.
          *
          * @param recordType
          *         the type of the stored record — for an Entity, its state type
@@ -492,10 +508,16 @@ public class JdbcStorageFactory implements StorageFactory {
          * @param <R>
          *         the type of the stored record
          * @return this instance of {@code Builder}
+         * @throws IllegalArgumentException
+         *         if the given type is the type of the framework records
          */
         @CanIgnoreReturnValue
         public <R extends Message>
         Builder setCustomMapping(Class<R> recordType, JdbcColumnMapping mapping) {
+            checkArgument(!FrameworkRecords.isFrameworkType(recordType),
+                          "The column mapping of `%s` cannot be customized:" +
+                                  " the framework stores these records for its own needs.",
+                          recordType.getName());
             tableSpecs.setMapping(recordType, mapping);
             return this;
         }

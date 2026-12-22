@@ -14,13 +14,14 @@
 
 package io.spine.server.storage.jdbc.record;
 
-import com.google.protobuf.Any;
-import com.google.protobuf.ByteString;
 import com.google.protobuf.Descriptors.Descriptor;
+import com.google.protobuf.InvalidProtocolBufferException;
 import com.google.protobuf.Message;
 import io.spine.annotation.Internal;
 import io.spine.protobuf.AnyPacker;
-import io.spine.type.TypeUrl;
+import io.spine.type.Binary;
+import io.spine.type.TypeName;
+import io.spine.type.UnexpectedTypeException;
 
 import static com.google.common.base.Preconditions.checkNotNull;
 
@@ -57,17 +58,22 @@ public final class Serializer {
      * @param messageDescriptor
      *         the descriptor of a message
      * @return a message instance
+     * @throws io.spine.type.UnknownTypeException
+     *         if the type of the descriptor is not known
+     * @throws UnexpectedTypeException
+     *         if the bytes cannot be parsed as a message of this type
      */
     public static Message deserialize(byte[] bytes, Descriptor messageDescriptor) {
         checkNotNull(bytes);
         checkNotNull(messageDescriptor);
-        var builder = Any.newBuilder();
-        var typeUrlValue = TypeUrl.from(messageDescriptor)
-                                  .value();
-        builder.setTypeUrl(typeUrlValue);
-        var byteString = ByteString.copyFrom(bytes);
-        builder.setValue(byteString);
-        var result = AnyPacker.unpack(builder.build());
-        return result;
+        Class<? extends Message> messageClass = TypeName.from(messageDescriptor)
+                                                        .toMessageClass();
+        var parser = Binary.getParser(messageClass);
+        try {
+            var result = parser.parseFrom(bytes);
+            return result;
+        } catch (InvalidProtocolBufferException e) {
+            throw new UnexpectedTypeException(e);
+        }
     }
 }
