@@ -46,3 +46,5 @@ whatever column mapping the application sets.
       core-jvm#1830 is published.
 - [x] Bump core-jvm to `2.0.0-SNAPSHOT.1083`, the first version with `FrameworkRecords` whose
       artifacts are attested: `.1082` was published only in part, and never attested.
+- [x] Bump the `local/` dependencies to their latest snapshots: only Base was behind
+      (`.477` → `.478`). The `2.0.0-M1` builds are left to the M1 retarget.
