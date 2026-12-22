@@ -44,3 +44,5 @@ whatever column mapping the application sets.
 - [x] Use core-jvm's `io.spine.server.storage.FrameworkRecords` (core-jvm#1830) instead of
       the local copy; keep only the choice of `JdbcColumnMapping` here. CI passes only after
       core-jvm#1830 is published.
+- [x] Bump core-jvm to `2.0.0-SNAPSHOT.1083`, the first version with `FrameworkRecords` whose
+      artifacts are attested: `.1082` was published only in part, and never attested.
