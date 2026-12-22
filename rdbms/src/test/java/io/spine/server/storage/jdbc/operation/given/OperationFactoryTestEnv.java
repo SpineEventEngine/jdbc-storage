@@ -41,7 +41,7 @@ import io.spine.server.storage.jdbc.operation.WriteOne;
 import io.spine.server.storage.jdbc.record.JdbcRecord;
 import io.spine.server.storage.jdbc.record.RecordTable;
 import io.spine.test.storage.StgProject;
-import io.spine.type.TypeUrl;
+import io.spine.type.TypeName;
 
 import static io.spine.base.Identifier.newUuid;
 import static io.spine.base.Time.currentTime;
@@ -103,11 +103,11 @@ public final class OperationFactoryTestEnv {
         var packedId = Identifier.pack(newUuid());
         var entityId = EntityId.newBuilder()
                 .setId(packedId);
-        var typeUrl = TypeUrl.of(StgProject.class)
-                             .value();
+        var typeName = TypeName.of(StgProject.class)
+                               .value();
         return InboxId.newBuilder()
                 .setEntityId(entityId)
-                .setTypeUrl(typeUrl)
+                .setTypeName(typeName)
                 .build();
     }
 

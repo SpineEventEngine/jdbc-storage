@@ -31,7 +31,6 @@ import io.kotest.matchers.collections.shouldContainExactly
 import io.kotest.matchers.collections.shouldHaveSize
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeSameInstanceAs
-import io.kotest.matchers.types.shouldNotBeSameInstanceAs
 import io.spine.base.Identifier
 import io.spine.core.Event
 import io.spine.core.EventId
@@ -51,6 +50,7 @@ import io.spine.server.storage.jdbc.record.given.HistoryStorageTestEnv.StgTaskEn
 import io.spine.server.storage.jdbc.record.given.HistoryStorageTestEnv.h2Factory
 import io.spine.server.storage.jdbc.record.given.HistoryStorageTestEnv.journalSpec
 import io.spine.server.storage.jdbc.record.given.HistoryStorageTestEnv.stateHistorySpec
+import io.spine.server.storage.jdbc.type.JdbcColumnMapping
 import io.spine.test.storage.StgProject
 import io.spine.test.storage.StgProjectId
 import io.spine.test.storage.event.StgProjectCreated
@@ -225,7 +225,7 @@ internal class GroupedTableAllocationSpec {
     }
 
     @Test
-    fun `look up a custom column mapping by the entity state type, serving grouped tables too`() {
+    fun `look up a custom column mapping by the state type, except for framework records`() {
         factory.close()
         val custom = TestColumnMapping()
         factory = JdbcStorageFactory.newBuilder()
@@ -239,9 +239,9 @@ internal class GroupedTableAllocationSpec {
         val journal = factory.tableSpecFor(journalSpec(), projectGroup)
 
         latestState.columnMapping() shouldBeSameInstanceAs custom
-        stateHistory.columnMapping() shouldBeSameInstanceAs custom
-        // The journal stores `Event`s, the source type of which is not customized.
-        journal.columnMapping() shouldNotBeSameInstanceAs custom
+        // The state history and the journal are stored by the framework for its own needs.
+        stateHistory.columnMapping().javaClass shouldBe JdbcColumnMapping::class.java
+        journal.columnMapping().javaClass shouldBe JdbcColumnMapping::class.java
     }
 
     private fun newEvent(): Event {
