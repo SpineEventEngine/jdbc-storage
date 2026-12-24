@@ -44,19 +44,6 @@ buildscript {
                 io.spine.dependency.lib.Jackson.DataType.forceArtifacts(project, cfg, rs)
                 io.spine.dependency.lib.Jackson.Junior.forceArtifacts(project, cfg, rs)
 
-                // `protobuf-setup-plugins` `.422` and `.425` bundle the Protobuf 4.36.0
-                // runtime, on which the 4.36.2 gencode of the refreshed artifacts refuses
-                // to load. Use `.426`, built against 4.36.2, for those requests only.
-                // Drop this rule once `config` pins ToolBase `.426` or later.
-                eachDependency {
-                    if (requested.group == "io.spine.tools" &&
-                        requested.name == "protobuf-setup-plugins" &&
-                        requested.version in setOf("2.0.0-SNAPSHOT.422", "2.0.0-SNAPSHOT.425")
-                    ) {
-                        useVersion("2.0.0-SNAPSHOT.426")
-                        because("`.422` and `.425` bundle the Protobuf 4.36.0 runtime")
-                    }
-                }
                 val logging = io.spine.dependency.local.Logging
                 force(
                     io.spine.dependency.lib.Jackson.annotations,
@@ -77,10 +64,30 @@ buildscript {
                     io.spine.dependency.local.Base.format,
                     io.spine.dependency.local.Time.lib,
                     io.spine.dependency.local.Time.javaExtensions,
+                    // The Time plugin, which the CoreJvm Compiler plugin applies, adds
+                    // `spine-time` to modules at the version recorded when the Time
+                    // plugin was built. Without the force, the CoreJvm Compiler plugin
+                    // brings in a snapshot of the Time plugin, and the POMs would
+                    // depend on a `spine-time` snapshot.
+                    io.spine.dependency.local.Time.gradlePlugin,
                     io.spine.dependency.local.Compiler.api,
                     io.spine.dependency.local.Compiler.pluginLib,
                     io.spine.dependency.local.Compiler.gradleApi,
                     io.spine.dependency.local.Compiler.params,
+                    // The Compiler plugin and the CoreJvm Compiler plugin request the
+                    // ToolBase family at different versions, which `failOnVersionConflict()`
+                    // rejects. Without that check, Gradle would pick the snapshot the CoreJvm
+                    // Compiler plugin requests, since it ranks snapshots above milestones.
+                    io.spine.dependency.local.ToolBase.archive,
+                    io.spine.dependency.local.ToolBase.code,
+                    io.spine.dependency.local.ToolBase.fs,
+                    io.spine.dependency.local.ToolBase.gradlePluginApi,
+                    io.spine.dependency.local.ToolBase.javaCode,
+                    io.spine.dependency.local.ToolBase.jvmTools,
+                    io.spine.dependency.local.ToolBase.pluginBase,
+                    io.spine.dependency.local.ToolBase.protoCode,
+                    io.spine.dependency.local.ToolBase.protobufSetupPlugins,
+                    io.spine.dependency.local.ToolBase.rootGradlePlugins,
                     io.spine.dependency.local.CoreJvm.server,
                     io.spine.dependency.local.Reflect.lib,
                     logging.lib,

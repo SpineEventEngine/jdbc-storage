@@ -10,7 +10,7 @@ all modules and does not describe the project structure per-subproject.
  -->
 <groupId>io.spine</groupId>
 <artifactId>jdbc-storage</artifactId>
-<version>2.0.0-SNAPSHOT.134</version>
+<version>2.0.0-M1</version>
 
 <inceptionYear>2015</inceptionYear>
 
@@ -38,19 +38,19 @@ all modules and does not describe the project structure per-subproject.
   <dependency>
     <groupId>io.spine</groupId>
     <artifactId>spine-server</artifactId>
-    <version>2.0.0-SNAPSHOT.1083</version>
+    <version>2.0.0-M1</version>
     <scope>compile</scope>
   </dependency>
   <dependency>
     <groupId>io.spine</groupId>
     <artifactId>spine-time</artifactId>
-    <version>2.0.0-SNAPSHOT.255</version>
+    <version>2.0.0-M1</version>
     <scope>compile</scope>
   </dependency>
   <dependency>
     <groupId>io.spine</groupId>
     <artifactId>spine-validation-jvm-runtime</artifactId>
-    <version>2.0.0-SNAPSHOT.480</version>
+    <version>2.0.0-M1</version>
     <scope>compile</scope>
   </dependency>
   <dependency>
@@ -104,19 +104,19 @@ all modules and does not describe the project structure per-subproject.
   <dependency>
     <groupId>io.kotest</groupId>
     <artifactId>kotest-assertions-core</artifactId>
-    <version>6.2.5</version>
+    <version>6.2.7</version>
     <scope>test</scope>
   </dependency>
   <dependency>
     <groupId>io.spine.tools</groupId>
     <artifactId>base-testlib</artifactId>
-    <version>2.0.0-SNAPSHOT.218</version>
+    <version>2.0.0-M1</version>
     <scope>test</scope>
   </dependency>
   <dependency>
     <groupId>io.spine.tools</groupId>
     <artifactId>server-testlib</artifactId>
-    <version>2.0.0-SNAPSHOT.1083</version>
+    <version>2.0.0-M1</version>
     <scope>test</scope>
   </dependency>
   <dependency>
@@ -224,12 +224,12 @@ all modules and does not describe the project structure per-subproject.
   <dependency>
     <groupId>io.spine.tools</groupId>
     <artifactId>compiler-cli-all</artifactId>
-    <version>2.0.0-SNAPSHOT.111</version>
+    <version>2.0.0-M1</version>
   </dependency>
   <dependency>
     <groupId>io.spine.tools</groupId>
     <artifactId>compiler-protoc-plugin</artifactId>
-    <version>2.0.0-SNAPSHOT.111</version>
+    <version>2.0.0-M1</version>
   </dependency>
   <dependency>
     <groupId>io.spine.tools</groupId>
@@ -244,17 +244,17 @@ all modules and does not describe the project structure per-subproject.
   <dependency>
     <groupId>io.spine.tools</groupId>
     <artifactId>dokka-extensions</artifactId>
-    <version>2.0.0-SNAPSHOT.13</version>
+    <version>2.0.0-M1</version>
   </dependency>
   <dependency>
     <groupId>io.spine.tools</groupId>
     <artifactId>time-validation</artifactId>
-    <version>2.0.0-SNAPSHOT.255</version>
+    <version>2.0.0-M1</version>
   </dependency>
   <dependency>
     <groupId>io.spine.tools</groupId>
     <artifactId>validation-java-bundle</artifactId>
-    <version>2.0.0-SNAPSHOT.480</version>
+    <version>2.0.0-M1</version>
   </dependency>
   <dependency>
     <groupId>net.sourceforge.pmd</groupId>
